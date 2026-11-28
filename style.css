@@ -1,0 +1,453 @@
+:root {
+  --cream: #fff6e8;
+  --sand: #f3d9b1;
+  --rust: #c0562b;
+  --leaf: #e8c27a;
+  --brown: #6b4226;
+  --mustard: #f2c14e;
+  --text: #4a3226;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--cream), #fde4c4 55%, #f3d3a0);
+  background-attachment: fixed;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h2 {
+  color: var(--brown);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+h2::after {
+  content: "🍂";
+  display: block;
+  font-size: 1rem;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: .8rem 5%;
+  background: rgba(255, 248, 238, .85);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--sand);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--rust);
+  text-decoration: none;
+}
+
+.nav nav a {
+  margin-left: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav nav a:hover {
+  color: var(--rust);
+}
+
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
+
+/* Lapisan foto musim gugur (di belakang teks, di bawah daun) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(60, 30, 10, .45), rgba(60, 30, 10, .6)),
+    url('images/musim-gugur.jpg') center / cover no-repeat,
+    linear-gradient(160deg, #c0562b, #e8a33d 55%, #6b4226);
+}
+
+.hero>* {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  color: var(--mustard);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: .5rem 0;
+}
+
+.hero h1 span {
+  color: var(--mustard);
+}
+
+.hero p {
+  max-width: 520px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: .7rem 1.6rem;
+  background: var(--rust);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: var(--brown);
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 5%;
+  position: relative;
+  z-index: 2;
+}
+
+section {
+  margin-bottom: 4rem;
+}
+
+.page {
+  padding-top: 2.5rem;
+  min-height: 70vh;
+}
+
+.sub {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, .8);
+  border: 2px solid var(--sand);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 18px rgba(192, 86, 43, .18);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+}
+
+.icon {
+  font-size: 2rem;
+}
+
+.timeline {
+  border-left: 3px solid var(--leaf);
+  padding-left: 1.5rem;
+}
+
+.item {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  left: -2.1rem;
+  top: .4rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rust);
+  border: 3px solid var(--cream);
+}
+
+.item span {
+  background: var(--mustard);
+  padding: 0 .7rem;
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* Film */
+.film {
+  padding: 0;
+  overflow: hidden;
+  transition: transform .25s;
+}
+
+.film:hover {
+  transform: translateY(-6px);
+}
+
+.poster {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-fallback {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  background: linear-gradient(135deg, var(--sand), var(--leaf));
+}
+
+.film-body {
+  padding: 1rem 1.2rem 1.4rem;
+}
+
+.stars {
+  color: #f5b301;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+}
+
+.stars .off {
+  color: #e6dcd0;
+}
+
+.film-body small {
+  color: var(--brown);
+}
+
+/* Artikel */
+#artikel-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 600px) {
+  #artikel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.artikel a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.artikel {
+  transition: transform .25s;
+  padding: 0;
+  overflow: hidden;
+}
+
+.artikel:hover {
+  transform: translateY(-6px);
+}
+
+.artikel .thumb {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--leaf), var(--sand));
+}
+
+.artikel .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artikel-img {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  border-radius: 14px;
+  margin: 1rem auto;
+  object-fit: contain;
+}
+
+.artikel .body {
+  padding: 1.2rem;
+}
+
+.artikel .tag {
+  font-size: .8rem;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.artikel h3 {
+  margin: .3rem 0;
+}
+
+#isi-artikel {
+  margin-bottom: 1.5rem;
+}
+
+#isi-artikel h1 {
+  color: var(--brown);
+  margin: .5rem 0;
+}
+
+#isi-artikel p {
+  margin-bottom: 1rem;
+}
+
+.meta {
+  color: var(--rust);
+  font-size: .9rem;
+}
+
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  color: var(--brown);
+}
+
+/* Daun musim gugur */
+#leaves {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.leaf {
+  position: absolute;
+  top: -60px;
+  line-height: 1;
+  user-select: none;
+  animation: fall linear infinite, sway ease-in-out infinite alternate;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(115vh) rotate(540deg);
+  }
+}
+
+@keyframes sway {
+  from {
+    margin-left: -40px;
+  }
+
+  to {
+    margin-left: 40px;
+  }
+}
+
+/* Kontak */
+.sosmed {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sosmed-item {
+  width: 190px;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(255, 255, 255, .8);
+  border: 2px solid var(--sand);
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(192, 86, 43, .18);
+  transition: transform .25s, border-color .25s;
+}
+
+.sosmed-item:hover {
+  transform: translateY(-8px) rotate(-2deg);
+  border-color: var(--brown);
+}
+
+.sosmed-item i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: .6rem;
+}
+
+.wa i {
+  background: #25d366;
+}
+
+.ig i {
+  background: linear-gradient(45deg, #f9a03f, #e1306c, #833ab4);
+}
+
+.gh i {
+  background: #333;
+}
+
+.sosmed-item span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--brown);
+}
+
+.sosmed-item small {
+  font-size: .85rem;
+}
